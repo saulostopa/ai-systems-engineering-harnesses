@@ -33,7 +33,7 @@
 
     {"id": "m01", "type": "memory", "lang": "pt", "question": "Por que o Supabase está sendo removido do app?", "relevant": ["docs/harness/features/mobile-auth-nextjs-integration/handoff.md", "docs/harness/features/mobile-logged-writes-and-supabase-removal/handoff.md", "docs/exec-plans/active/mobile-logged-writes-and-supabase-removal.md"], "evidence": "[Ss]upabase"},
     {"id": "m02", "type": "memory", "lang": "pt", "question": "Qual project_id do Supabase foi escolhido?", "relevant": ["docs/harness/features/supabase-project-id-decision/handoff.md"], "evidence": "project_id"},
-    {"id": "m03", "type": "memory", "lang": "pt", "question": "O que falta para concluir o progresso de streak da home?", "relevant": ["docs/harness/features/home-streak-progress/handoff.md"], "evidence": "falta"},
+    {"id": "m03", "type": "memory", "lang": "pt", "question": "O que falta para concluir o progresso de streak da home?", "relevant": ["docs/harness/features/home-streak-progress/handoff.md"], "evidence": "pendente"},
     {"id": "m04", "type": "memory", "lang": "en", "question": "Why are the app and webapp harnesses kept separate?", "relevant": ["docs/harness/features/harness-foundation/handoff.md"], "evidence": "webapp"},
     {"id": "m05", "type": "memory", "lang": "pt", "question": "A prova de treino por foto já foi implementada?", "relevant": ["docs/harness/features/app-training-photo-proof/handoff.md"], "evidence": "nada implementado"},
     {"id": "m06", "type": "memory", "lang": "pt", "question": "A rotação aleatória do fundo da abertura já chegou à develop?", "relevant": ["docs/harness/features/splash-random-background-rotation/handoff.md"], "evidence": "develop"},

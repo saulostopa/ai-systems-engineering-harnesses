@@ -1,3 +1,9 @@
+# A fixed project name keeps the volume `adk-rag-postgres-harness_postgres_data`,
+# which holds the indexed data, when this file moves to another folder. Without it,
+# Compose derives the name from the folder and starts an empty volume. `-p <name>`
+# still gives an isolated worktree a volume of its own.
+name: adk-rag-postgres-harness
+
 services:
   postgres:
     image: pgvector/pgvector:pg17
