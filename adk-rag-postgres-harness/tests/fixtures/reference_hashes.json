@@ -1,0 +1,290 @@
+{
+ "checkout.py": {
+  "content_hash": "1094200e58260eb8922fad66d8ec04a4a43e3704da8572ee6f61bc422537fae8",
+  "collection": "code",
+  "language": "py",
+  "chunker_version": 2,
+  "chunks": [
+   [
+    "module",
+    "__doc__",
+    1,
+    1,
+    "fde2fbdb8375515a8eb1e25340b61316295ef3dd1f98d6078d81aac5c94773b8",
+    "59eca562f4adff1dd9652ed10fd6c058f909d8e94a00498b6551e9efe9895099"
+   ],
+   [
+    "class",
+    "Item",
+    15,
+    18,
+    "5c0f700e3f23802ccd1e9bccd91d1bc5e270d5e53ec4c2428bd88d5d318da244",
+    "0fcfcf8014a50f6b28a8152b28541122a468c3e063ea9b33d65fdd992e5e208f"
+   ],
+   [
+    "function",
+    "subtotal",
+    21,
+    24,
+    "9bdb92c4da29265237e2c1402a6c562f877e77a9f959747f5902fc1d4cbb68bd",
+    "f5e28cb0115f4577be4dc3d7020c84cf99859c7741f498e115a6145bc0df6004"
+   ],
+   [
+    "function",
+    "quote_shipping",
+    27,
+    30,
+    "ec35f2161b88b14606e87f395b864349691874a4e30f4309e3e752a051990f02",
+    "87934894da7a27cf0c6d2b0581e533ef5d0af562c1a77cf209373369b6a77522"
+   ],
+   [
+    "class",
+    "Checkout",
+    33,
+    47,
+    "07b72b38b3c92c6c11053038c7a04609fd2757099f8794d05461238133df17c8",
+    "9568320ed60e197f3df2c5a64ea8130ffe62c348f0a103b800d924aac8094f01"
+   ],
+   [
+    "method",
+    "Checkout.__init__",
+    36,
+    38,
+    "1937e6b4ba0acaa94d71eddefad6caebea892c58a4cf96a803ee540e853be883",
+    "739c852b68f656ee8da0bf570776a8c768dabd8850fa1b7e3feed3f9d6d418a1"
+   ],
+   [
+    "method",
+    "Checkout.total",
+    41,
+    42,
+    "543bde8b0a09fdc7f412c4b1faf82b8ad079f55744a90433f68b47b8041a287e",
+    "5df3424abe67b0c173ce22ed783488003decc9db5f044e41864b611420290c6d"
+   ],
+   [
+    "method",
+    "Checkout.confirm",
+    44,
+    47,
+    "e0a650f73b3343bf05fd78fa929ccc4eadb12df3e8a4fe3a921220ee16b7c2d4",
+    "b30427e00c8c0cd4ad55c41eda44e645f5fa966081f187613825638350a98d3d"
+   ]
+  ]
+ },
+ "deploy.sh": {
+  "content_hash": "9da27f03286a9fd609d96fbcf27742ff5f3926b390b3596b7bdb883f00aad5e9",
+  "collection": "code",
+  "language": "sh",
+  "chunker_version": 2,
+  "chunks": [
+   [
+    "lines",
+    "L1",
+    1,
+    8,
+    "9da27f03286a9fd609d96fbcf27742ff5f3926b390b3596b7bdb883f00aad5e9",
+    "7854a9e169705c982f563777ef558467a7522be5798c5e84f89fcc7ce43bcf04"
+   ]
+  ]
+ },
+ "guide.md": {
+  "content_hash": "f25e7073a314595a0ce128d95347c417cca39bb9533a324c1db8bfc46b072360",
+  "collection": "docs",
+  "language": "md",
+  "chunker_version": 2,
+  "chunks": [
+   [
+    "lines",
+    "L1",
+    1,
+    100,
+    "d3b8feb2421e1d2a4ae1ab0c3d507ce2e65894625a74f9d1112c7741b50f2613",
+    "4dae1392c0c0a9dc494a5bb93208088301a3bf9e44f157775fccb49c9ab01afe"
+   ],
+   [
+    "lines",
+    "L81",
+    81,
+    123,
+    "ad6285b751a321fd800d896f0bd6853a1e5914ecd3a7f9ca095a54d9dc75bf51",
+    "0f738802c624ec5e72a58de18d1e4c4978acd5888fafe6f5158caf11fe23904f"
+   ]
+  ]
+ },
+ "legacy.js": {
+  "content_hash": "a19e5cb2ca92c037d714422ced5a1c4e1958560c6b4bb11f1fab921c5fae4131",
+  "collection": "code",
+  "language": "js",
+  "chunker_version": 2,
+  "chunks": [
+   [
+    "module",
+    "path",
+    1,
+    2,
+    "d454f07f207d44344990a3c8a32708dcf06bbccbeaeed320655f8d172005e48c",
+    "57efaa9152be98e4bff0a3fd923f2d79d3d5cb4d2776b736a41040d22f996a18"
+   ],
+   [
+    "function",
+    "loadCatalog",
+    4,
+    9,
+    "ca34799fb1a5e3954fafbca70de382d02ebec1f9a16cb208403f07a58b57d841",
+    "110bfa2792bab4b06663a7eebddcd24930686b5ad4a2042a8af007f074d555f3"
+   ],
+   [
+    "module",
+    "byMake",
+    11,
+    15,
+    "8845db81ebd99c0814f552270542e39fa11f07b68f82a138c567965a916359a6",
+    "d2ecd8accec421993e46e2fb76e6d4a4ebcd4b88d72d91d89812127fa069b5c1"
+   ]
+  ]
+ },
+ "pricing.ts": {
+  "content_hash": "3b2a97d482e703faa3d3d0c62c933aac9701a7aa4bc11db7614a6d866deaf86f",
+  "collection": "code",
+  "language": "ts",
+  "chunker_version": 2,
+  "chunks": [
+   [
+    "module",
+    "Quote",
+    1,
+    1,
+    "691491c15d94324fcd02c684b93e927aeefb3a0764a679edfbea06f760999383",
+    "aa6eb2e0d0cb1631305f987aebb7b2d1491014e61e8da3ea4c7cdf39a214b525"
+   ],
+   [
+    "function",
+    "buildQuote",
+    3,
+    82,
+    "5da95547c256e30e1756768a650ea7bdcb147aba2bffefcd589041fcfa803051",
+    "4076fb7ad1aa10c4155a506e12d27c27bc705d3af2c93ae027db99a810d011c7"
+   ],
+   [
+    "function",
+    "buildQuote",
+    83,
+    98,
+    "59ee03978b7e8d1006230a8cda639ccbfc2ba76fd868a39349f7405976a1e15e",
+    "b720f2c5d3dc007d955d57f45a3571a4a624f12db4c5c9ee4b9c08bc7623f852"
+   ],
+   [
+    "module",
+    "ROUNDING",
+    100,
+    100,
+    "fbba0aead089962569aabb88ff615ebfc9efbbde9f2f3f9b5392dd27c18fbe6b",
+    "55a5c71565c63c10eb7e1cf5c9be4b9c55033697197c2cb24a4ac711258e5822"
+   ]
+  ]
+ },
+ "screen.tsx": {
+  "content_hash": "b9d13dd040657daf3e4711c6fb9f6a68a90121636dc0cd62471a461c87106df4",
+  "collection": "code",
+  "language": "tsx",
+  "chunker_version": 2,
+  "chunks": [
+   [
+    "module",
+    "module",
+    1,
+    4,
+    "0710e75941bc436c4b465cda65172f412806953208f2b10b10145cc76d0b558d",
+    "d82ab8f45ab1408a0a17db4d520997a98d15ba259e573d5921d45e17f30ee32f"
+   ],
+   [
+    "component",
+    "VehicleScreen",
+    6,
+    16,
+    "ef383b208c6ffaa946792259d562a867f32ef803c09f09c585ecf8ddcc671a73",
+    "0f4202c11bfa7abacde686b63cbbbf33b2799ebb772c0b2e852716166198fb05"
+   ],
+   [
+    "hook",
+    "useFinancing",
+    18,
+    22,
+    "bcf33a84712c4ce98c822ca4e7bef0107fe07b7befc7287dc3f3b4b6797d1160",
+    "7438a8ceaccb439591f3b799699e3b472d8b03e0c9888efe681f213b32618540"
+   ],
+   [
+    "component",
+    "PriceTag",
+    24,
+    27,
+    "5154a146c83bb6042ad47499646a2f3c5bbe89af3c63f82b7b22609cad350e75",
+    "9af78fd789d2b665085c3a7ba6aa52e8da60f1666d8e841eeb9004b2c035e149"
+   ],
+   [
+    "module",
+    "module",
+    28,
+    28,
+    "20b51f06dd4f10f97609dad91974a95b4c5accc1774636aa9511fc8fdf70d002",
+    "0945be81e9776fb37afcc26da6c4427f2db5264ad3b58927e8be81d30affdb8e"
+   ],
+   [
+    "interface",
+    "ScreenProps",
+    30,
+    34,
+    "0ed309e85edd5da600afbd75cf752cfacb323b0f435d505bb787fdb4794bfbbc",
+    "a836723e0b04799bbbfccef91fb7b8d0d8094912569b5ad855c9104fc3dd49ed"
+   ],
+   [
+    "module",
+    "Condition",
+    36,
+    36,
+    "92dccbb73e73f6aac19bc3d16dd780b639a636b320c7176a8153761f7c32a4a9",
+    "5d7ec7e5af7aca324eb1f1cfe6493fce8c0dda20e54255f9f7e3474d21150ec1"
+   ],
+   [
+    "enum",
+    "Fuel",
+    38,
+    42,
+    "18cfae1a1d1329f9c06e95ff877d7eb522f784f1cf600d94448072de67500ad3",
+    "04972db84864b55812e80a4c8a5d196b8775765fc7254764c6992d7347357b55"
+   ],
+   [
+    "class",
+    "VehicleStore",
+    44,
+    58,
+    "d94342fba12143f8f1df09a125440ebf1b67090db77edd1e110c0fb0fcf26482",
+    "07ca499469f06fd2860b44ac19decd67cb46e2d8e390612699b9224ce1c8660e"
+   ],
+   [
+    "module",
+    "MAX_PHOTOS",
+    60,
+    60,
+    "5f5c5ef1c01d66badac63988dc8590bae945bb97d0a554e0adc860bd76bfdb16",
+    "c98b28be64e97cd4bbe9bfa5772074b66b0f6264c5fc59a5b7cee64ca68a9b23"
+   ]
+  ]
+ },
+ "settings.json": {
+  "content_hash": "f10f9753795fb29ae00356ba2370fb32cf52ae244538b12acc34fe395e602e5f",
+  "collection": "docs",
+  "language": "json",
+  "chunker_version": 2,
+  "chunks": [
+   [
+    "lines",
+    "L1",
+    1,
+    11,
+    "f10f9753795fb29ae00356ba2370fb32cf52ae244538b12acc34fe395e602e5f",
+    "6e514fe9c61aa322b3dd92430491c17a9660ea7627aa3421e0853658b745681e"
+   ]
+  ]
+ }
+}

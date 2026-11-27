@@ -304,3 +304,27 @@ as `nomic-embed-text` (768), fails with a clear error instead of being padded.
 
 Vectors from different models cannot be converted. To change models, set
 `HARNESS_EMBED_MODEL` and run `index` again: only the embeddings are computed.
+
+## Keeping the existing vectors valid
+
+A vector stays valid while the same text produces the same chunk hash, and the
+model id and query text stay the same. `tests/test_reference_hashes.py` pins them
+for the files in `tests/fixtures/reference/`: chunk hashes for code and docs,
+`search_text`, the text sent to the model for a query, the model id, the vector
+size, the migration names and the Compose project name. When one of these tests
+fails, the change needs a planned reindex of every database.
+
+Two read-only checks run against real indexes. Neither writes nor calls a model:
+
+```bash
+# Rebuild the chunks of every unchanged file and compare them with the database.
+uv run --extra postgres python -m adk_rag_postgres_harness.cli verify-index --project my-repo
+# Rows per table and digests of the index, for every harness database on the server.
+uv run --extra postgres python scripts/fingerprint.py --out ~/harness-backups/fingerprint.json
+uv run --extra postgres python scripts/fingerprint.py --compare ~/harness-backups/fingerprint.json
+```
+
+`verify-index` skips files that changed on disk since indexing and exits with 1
+when a chunk differs. `--compare` exits with 1 when a digest or a row count
+differs; the `queries` table grows with use and is not compared. Keep the
+fingerprint out of the repository: it lists the folders of the indexed projects.

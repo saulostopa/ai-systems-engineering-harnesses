@@ -1,0 +1,11 @@
+{
+  "search": {
+    "pageSize": 24,
+    "defaultSort": "relevância",
+    "filters": ["marca", "modelo", "ano", "preço"]
+  },
+  "financing": {
+    "maxMonths": 60,
+    "minDownPayment": 0.2
+  }
+}

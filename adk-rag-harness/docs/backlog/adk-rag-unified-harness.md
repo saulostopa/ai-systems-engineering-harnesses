@@ -1,6 +1,6 @@
 # Um único harness ADK + RAG + Postgres, sem Jev
 
-Status **planejado**, aguardando as decisões abaixo antes da fase 2
+Status **fases 0 e 1 em revisão**, aguardando as decisões abaixo antes da fase 2
 
 Juntar `adk-rag-harness` e `adk-rag-postgres-harness` em um único harness e remover o Jev. As experiências com o Jev não foram positivas, e o `feature_planner` já decide pelo grafo ADK, com Ollama, sem Jev. A fusão não pode exigir reindexação nem recálculo de embeddings nos bancos que já existem.
 
@@ -33,8 +33,9 @@ Nenhuma fase pode mudar estes pontos. Se uma mudança for inevitável, ela vira 
 
 | Invariante | Onde está hoje | Por que importa |
 | --- | --- | --- |
-| Volume Docker `adk-rag-postgres-harness_postgres_data` | `adk-rag-postgres-harness/docker-compose.yml`. O Compose deriva o nome da pasta. | Se o compose mudar de pasta sem nome fixo, o Docker cria um volume vazio. |
+| Volume Docker `adk-rag-postgres-harness_postgres_data` | `adk-rag-postgres-harness/docker-compose.yml`, com o nome de projeto fixo `name: adk-rag-postgres-harness` desde a fase 0. O volume é `<projeto>_postgres_data`. | Sem nome fixo, o Compose deriva o projeto da pasta e, em outra pasta, cria um volume vazio. |
 | Chave `(content_hash, model)` | `code_chunks.py`, `ingest.py` e o chunker de docs em `rag-harness/rag_harness/chunker.py` | Mudar como o texto é dividido muda o hash e obriga a recalcular. |
+| Versões do `tree-sitter` e das gramáticas de TS e JS | `uv.lock` | Outra gramática pode cortar TS, TSX e JS em outros pontos e mudar os hashes. A fase 2 regenera o `uv.lock`: manter essas versões. |
 | `CHUNKER_VERSION = 2` | `code_chunks.py` | Mudar a versão reindexa todos os arquivos. |
 | Id do modelo `ollama:qwen3-embedding:4b` | `embedder_id` em `rag-harness/rag_harness/embeddings.py` | Identifica o espaço vetorial. |
 | Instrução de consulta do Qwen3, `fit_dimension` e `EMBED_DIM = 1024` | `adk_rag_postgres_harness/embeddings.py` | Mudam o vetor das consultas e o tamanho da coluna. |
@@ -49,7 +50,7 @@ Nenhuma fase pode mudar estes pontos. Se uma mudança for inevitável, ela vira 
 Não muda código de produção.
 
 - Fazer `pg_dump` dos três bancos para um diretório fora do repositório, com a data no nome.
-- Fixar o nome do volume no compose: `volumes: postgres_data: name: adk-rag-postgres-harness_postgres_data`. Confirmar com `docker compose config` e `docker volume ls` que nenhum volume novo foi criado.
+- Fixar o nome do projeto no compose, `name: adk-rag-postgres-harness`, para o volume continuar `adk-rag-postgres-harness_postgres_data` em qualquer pasta. Confirmar com `docker compose config` e `docker volume ls` que nenhum volume novo foi criado. Fixar o nome no próprio volume (`volumes: postgres_data: name: ...`) foi descartado: com ele, `docker compose -p harness-test-<id>`, que o README usa para isolar uma worktree, montaria o volume real.
 - Criar um script de impressão digital, só de leitura, que grave por banco: linhas por tabela, sha256 da lista ordenada de `(content_hash, model)` e sha256 da lista ordenada de `(projeto, path, content_hash, chunker_version)`. Guardar o resultado como linha de base.
 - Rodar `evals/run_retrieval.py` com `evals/biometrik_questions.json` e guardar o hit@5 atual.
 
@@ -61,6 +62,22 @@ Aceite: dumps restauráveis num banco temporário, impressão digital gravada e 
 - Comando `verify-index --project <nome>`, só de leitura: refaz os chunks dos arquivos cujo hash em disco ainda é igual ao do banco e confere os `content_hash` com os do banco. Não grava e não chama o Ollama.
 
 Aceite: os testes passam no código atual e `verify-index` não mostra diferenças em nenhum projeto.
+
+### Linha de base, 2026-11-27
+
+Dumps (`pg_dump -Fc` do próprio container), impressão digital e resultado do eval ficam em `~/harness-backups/2026-11-27/`, fora do repositório, porque citam as pastas dos projetos. Os três dumps foram restaurados num Postgres descartável, com impressão digital idêntica.
+
+| Banco | Arquivos | Chunks | Embeddings | `embedding_keys` | `chunks` |
+| --- | --- | --- | --- | --- | --- |
+| `harness_rag` | 506 | 1.712 | 2.007 | `009abb44ee5ee3af` | `91f8ba80ef7f946e` |
+| `catalogo_omh11` | 37 | 169 | 382 | `c2d9f6ceb605ae23` | `46f145f15d8a1a94` |
+| `catalogo_omh11_v2` | 149 | 571 | 492 | `5509e621061fe179` | `e19431e0c9fb3482` |
+
+O `harness_rag` tem ainda uma tabela `rag_chunks` (15 linhas) que nenhuma migração cria. Ela entra na contagem e fica como está.
+
+hit@5 do biometrik (32 perguntas, `ollama:qwen3-embedding:4b`): **0,938** com a coleção escolhida pelo tipo de pergunta e **0,875** sem coleção (MRR 0,775 e 0,641). Em 2026-10-30 eram 0,938 e 0,906. Só a `m03` mudou: o `handoff.md` dela foi reescrito no biometrik ("nada pendente") e indexado assim. As outras 31 perguntas ficaram na mesma posição. A evidência da `m03` passou de `falta` para `pendente`, para o eval voltar a rodar; a pergunta e o arquivo esperado são os mesmos.
+
+`verify-index` nos 9 projetos: todos os arquivos conferidos, nenhum pulado, nenhuma diferença, e todo hash de chunk tem vetor.
 
 ### Fase 2: juntar sem mudar comportamento
 

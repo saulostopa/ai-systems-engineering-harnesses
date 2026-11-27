@@ -52,6 +52,12 @@ def main() -> None:
     read_parser.add_argument("--start", type=int, default=1)
     read_parser.add_argument("--end", type=int)
 
+    verify_parser = command(
+        "verify-index", help="check, without writing or embedding, that this code rebuilds the indexed chunks"
+    )
+    verify_parser.add_argument("--project", required=True)
+    verify_parser.add_argument("--json", action="store_true")
+
     queries_parser = command("queries", help="the questions recorded locally, newest first")
     queries_parser.add_argument("--project", required=True)
     queries_parser.add_argument("--limit", type=int, default=50)
@@ -96,6 +102,28 @@ def main() -> None:
             f"{report.project}: {report.files} files, {report.changed} changed, {report.removed} removed, "
             f"{report.embedded} chunks embedded with {report.model}, {report.memories} memories restored"
         )
+    elif args.command == "verify-index":
+        from .verify import verify_index
+
+        try:
+            report = verify_index(args.project)
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from exc
+        if args.json:
+            print(json.dumps({**asdict(report), "ok": report.ok}, ensure_ascii=False, indent=2))
+        else:
+            for path, reason in report.skipped:
+                print(f"skipped {path}: {reason}")
+            for path, difference in report.differences:
+                print(f"DIFFERS {path}: {difference}")
+            print(
+                f"{report.project}: {report.checked} of {report.files} files checked, {report.chunks} chunks and "
+                f"{report.memories} memories match, {len(report.skipped)} skipped, {len(report.differences)} differ"
+            )
+            for model, (covered, total) in report.vectors.items():
+                print(f"  {model}: {covered} of {total} content hashes have a vector")
+        if not report.ok:
+            raise SystemExit(1)
     elif args.command == "read":
         from .retrieval import read_file
 
