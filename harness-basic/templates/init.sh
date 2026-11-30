@@ -34,7 +34,8 @@ fi
 
 echo
 echo "=== Next steps ==="
-echo "  1. Read AGENTS.md"
+echo "  1. Read AGENTS.md and ARCHITECTURE.md (docs/architecture/ for front and back)"
 echo "  2. Choose ONE feature in feature_list.json (status: in_progress)"
 echo "  3. Declare the scope in policies/scope-control.md"
 echo "  4. Implement and verify (build + tests + evidence)"
+echo "  5. Close with clean-state-checklist.md"

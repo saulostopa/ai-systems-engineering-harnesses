@@ -34,6 +34,10 @@ commit.
 ## Installed core
 
 - `AGENTS.md`, `feature_list.json`, `progress.md` and `session-handoff.md`
+- `ARCHITECTURE.md` and `docs/architecture/` with `frontend.md` and `backend.md`:
+  every harness documents both sides, and the agent reads them before touching code
+- `clean-state-checklist.md`: the closing checklist; a `passing` feature
+  records `clean_state` in `feature_list.json`
 - `policies/` with scope, Definition of Done and evidence rules
 - `docs/exec-plans/` and `docs/artifacts/`
 - `scripts/` with health, gatekeeper, artifact, E2E and skill-scan checks

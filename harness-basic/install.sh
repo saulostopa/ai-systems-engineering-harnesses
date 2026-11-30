@@ -35,9 +35,11 @@ copy() {
 log "Installing basic harness into: $TARGET"
 
 # 1. Templates
-for f in AGENTS.md feature_list.json progress.md session-handoff.md; do
+for f in AGENTS.md ARCHITECTURE.md feature_list.json progress.md session-handoff.md clean-state-checklist.md; do
   copy "$ROOT/templates/$f" "$TARGET/$f"
 done
+# Front and back architecture: the direction for new code, next to the map above.
+copy "$ROOT/templates/architecture" "$TARGET/docs/architecture"
 copy "$ROOT/templates/policies" "$TARGET/policies"
 copy "$ROOT/templates/init.sh" "$TARGET/init.sh"
 
@@ -71,6 +73,6 @@ chmod +x "$TARGET/init.sh" "$TARGET/scripts/"*.sh 2>/dev/null
 chmod +x "$TARGET/scripts/git-safe" 2>/dev/null
 
 log "Installation complete. Next steps:"
-log "  1. edit AGENTS.md (sections 1 and 7) and feature_list.json"
+log "  1. edit AGENTS.md (sections 1 and 7), ARCHITECTURE.md, docs/architecture/ and feature_list.json"
 log "  2. run ./init.sh"
 log "  3. initial commit (pre-commit will validate the harness)"

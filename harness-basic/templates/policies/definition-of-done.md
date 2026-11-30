@@ -12,6 +12,8 @@ A feature is done when:
 4. **Evidence recorded** — command + expected vs. actual result, attached
    to the feature item/report.
 5. **State updated** — `feature_list.json` reflects the real state (`passing`).
+6. **Clean state** — every item of `clean-state-checklist.md` holds and the
+   feature's `clean_state` is `completed`, with the date.
 
 ## What is NOT "done"
 - "It seems to work" (without build/tests executed).

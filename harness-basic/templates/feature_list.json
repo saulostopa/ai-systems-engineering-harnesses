@@ -5,21 +5,36 @@
       "title": "Example: email validation in form X",
       "description": "Add email format validation with an accessible error message.",
       "status": "not_started",
-      "priority": 1
+      "priority": 1,
+      "clean_state": {
+        "status": "pending",
+        "completed_at": null,
+        "notes": ""
+      }
     },
     {
       "id": "bugfix/AC-455",
       "title": "Example: export CSV report",
       "description": "Export button in the listing with a dated file name.",
       "status": "not_started",
-      "priority": 2
+      "priority": 2,
+      "clean_state": {
+        "status": "pending",
+        "completed_at": null,
+        "notes": ""
+      }
     },
     {
       "id": "improvement/EST-3445",
       "title": "Example: detail screen",
       "description": "Detail page with data coming from the API.",
       "status": "not_started",
-      "priority": 3
+      "priority": 3,
+      "clean_state": {
+        "status": "pending",
+        "completed_at": null,
+        "notes": ""
+      }
     }
   ]
 }
