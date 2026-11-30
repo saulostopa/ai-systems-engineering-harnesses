@@ -10,9 +10,11 @@
 ## 2. What to read first
 
 1. `README.md` — project overview.
-2. `feature_list.json` — source of truth for what to do.
-3. `progress.md` — progress of the current session.
-4. `session-handoff.md` — state left by the previous session.
+2. `ARCHITECTURE.md` — the system map; then `docs/architecture/frontend.md` or
+   `backend.md` before touching UI or server code.
+3. `feature_list.json` — source of truth for what to do.
+4. `progress.md` — progress of the current session.
+5. `session-handoff.md` — state left by the previous session.
 
 ## 3. How to determine the current state
 
@@ -94,7 +96,9 @@ updates when a caller bypasses the wrapper.
 2. Update `progress.md` (what was done, what failed, next action).
 3. Update `session-handoff.md` (mandatory sections in the header).
 4. Run the tests — they must pass.
-5. Coherent commit (`policies/git.md` if it exists).
+5. Go through `clean-state-checklist.md`. A feature that reached `passing`
+   records `clean_state.status = completed` in `feature_list.json`.
+6. Coherent commit (`policies/git.md` if it exists).
 
 ## 6b. How to close a delivered feature
 
@@ -124,6 +128,7 @@ npm run dev      # development
 | I need | I go to |
 |---|---|
 | Process rules | `policies/*.md` |
-| Architecture | `docs/architecture/` |
+| Architecture | `ARCHITECTURE.md`, `docs/architecture/frontend.md`, `docs/architecture/backend.md` |
+| Closing checklist | `clean-state-checklist.md` |
 | Skills | `.claude/skills/` (or `.agents/skills/`) |
 | State | `feature_list.json`, `progress.md`, `session-handoff.md` |

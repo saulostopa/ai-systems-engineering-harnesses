@@ -38,14 +38,19 @@ else
 fi
 
 section "Required files"
-for f in AGENTS.md feature_list.json progress.md session-handoff.md init.sh; do
+for f in AGENTS.md ARCHITECTURE.md feature_list.json progress.md session-handoff.md clean-state-checklist.md init.sh; do
   require_file "$f"
 done
 if [ "$MODE" = "package" ]; then
   require_file "exec-plan.md"
+  ARCH_DIR="architecture"
 else
   require_file "docs/exec-plans/TEMPLATE.md"
+  ARCH_DIR="docs/architecture"
 fi
+# Every harness documents both sides: the agent reads them before touching code.
+require_file "$ARCH_DIR/frontend.md"
+require_file "$ARCH_DIR/backend.md"
 require_file "policies/definition-of-done.md"
 require_file "policies/scope-control.md"
 require_file "policies/evidence-required.md"
@@ -73,6 +78,19 @@ if [ -f "$FEATURE_LIST" ]; then
       if (act > 1) console.error(act + ' features in_progress');
       process.exit(1);
     " "$FEATURE_LIST" 2>&1 | sed 's/^/  [FAIL]   /'; FAILURES=$((FAILURES + 1)); }
+    # A feature that reached `passing` closes with the clean-state checklist.
+    # A warning, not a failure: projects installed before the checklist existed
+    # stay healthy until they record it.
+    UNCLEAN="$(node -e "
+      const f = require(process.argv[1]);
+      const ids = (f.features || [])
+        .filter(x => x.status === 'passing' && !(x.clean_state && x.clean_state.status === 'completed'))
+        .map(x => x.id);
+      console.log(ids.join(', '));
+    " "$FEATURE_LIST" 2>/dev/null)"
+    if [ -n "$UNCLEAN" ]; then
+      warn "passing without clean_state completed: $UNCLEAN — see clean-state-checklist.md"
+    fi
   else
     warn "node missing — JSON validation skipped"
   fi
