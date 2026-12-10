@@ -88,3 +88,11 @@ bash tests/test_skill_guard.sh
 
 Docker/network-dependent SkillSpector cases can be skipped when their runtime
 is unavailable; structural gate tests must still pass.
+
+## Planned queue
+
+- [`deterministic-sensitive-data-guardrail`](docs/exec-plans/deterministic-sensitive-data-guardrail.md):
+  deterministic guardrail skill (auto-checked by `init.sh`), single JSON pattern
+  catalog with Python + JS/TS validators (secrets, synthetic-only policy, and
+  network/exfiltration commands), and fail-closed `pre-commit` gate. Queued for
+  implementation after mapping and reorganizing the catalog with `archify`.
